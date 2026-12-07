@@ -50,12 +50,12 @@ Apply the database schema from `supabase/migrations/` — see [docs/backend.md](
 
 ```bash
 cd mobile
-npm install
+npm install --legacy-peer-deps
 npx expo start            # same Wi-Fi as the phone
 npx expo start --tunnel   # phone on mobile data / different network
 ```
 
-Open the printed `exp://…` link in **Expo Go** (SDK 57). To reach the web API from a physical phone:
+Open the printed `exp://…` link in **Expo Go** (SDK 54). To reach the web API from a physical phone:
 
 ```bash
 # Dev — replace with your machine's LAN IP
@@ -171,7 +171,7 @@ Mobile typecheck:
 cd mobile && npm run typecheck
 ```
 
-CI (GitHub Actions) runs lint, test, build, and typecheck on every push and pull request.
+CI (GitHub Actions in `.github/workflows/ci.yml`) runs lint, Vitest unit tests, production build, and web/mobile typechecks on every push and pull request with least-privilege permissions. Weekly dependency updates for web, `mobile/`, and GitHub Actions are automated via `.github/dependabot.yml`.
 
 ## Project structure
 
@@ -187,7 +187,7 @@ docs/                 Backend reference and planning notes
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Supabase, ElevenLabs, Expo SDK 57.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, shadcn/ui, Vitest 5, Supabase, ElevenLabs, Expo SDK 54.
 
 ## Documentation
 
